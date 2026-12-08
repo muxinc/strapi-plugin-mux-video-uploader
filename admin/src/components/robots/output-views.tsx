@@ -125,12 +125,14 @@ const ASK_QUESTIONS: OutputView = {
       columns={[
         t('Robots.output.question', 'Question'),
         t('Robots.output.answer', 'Answer'),
+        t('Robots.output.time', 'Time'),
         t('Robots.output.confidence', 'Confidence'),
         t('Robots.output.reasoning', 'Reasoning'),
       ]}
       rows={asRows(outputs.answers).map((answer) => [
         formatText(answer.question),
         answer.skipped ? t('Robots.output.skipped', 'Skipped') : formatText(answer.answer),
+        formatSeconds(answer.timestamp),
         formatScore(answer.confidence),
         formatText(answer.reasoning),
       ])}
