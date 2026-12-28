@@ -52,7 +52,7 @@ function TrackForm({
     e.preventDefault();
     if (!muxAsset?.playback_id || !track.stored_track) return;
 
-    const token = await video(muxAsset);
+    const token = muxAsset.signed ? await video(muxAsset) : undefined;
 
     const trackUrl = getMuxTextTrackUrl({
       playback_id: muxAsset.playback_id,
